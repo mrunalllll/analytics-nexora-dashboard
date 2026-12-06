@@ -1,0 +1,42 @@
+export const initialNotifications = [
+  {
+    id: 'n1',
+    type: 'success',
+    title: 'Revenue passed its monthly target',
+    body: 'You reached 108% of the goal with a few days to spare.',
+    minutesAgo: 12,
+    read: false,
+  },
+  {
+    id: 'n2',
+    type: 'warning',
+    title: '3 payments need attention',
+    body: 'Cards were declined for Orbit Freight, Vela Mobility and Opal Skincare.',
+    minutesAgo: 95,
+    read: false,
+  },
+  {
+    id: 'n3',
+    type: 'info',
+    title: 'Weekly digest is ready',
+    body: 'Signups grew faster than orders this week. See the user chart.',
+    minutesAgo: 380,
+    read: false,
+  },
+  {
+    id: 'n4',
+    type: 'info',
+    title: 'Elena Petrova joined your workspace',
+    body: 'She can view reports and export CSV files.',
+    minutesAgo: 1620,
+    read: true,
+  },
+  {
+    id: 'n5',
+    type: 'success',
+    title: 'Export finished',
+    body: 'Your transactions export is ready to download.',
+    minutesAgo: 2900,
+    read: true,
+  },
+]

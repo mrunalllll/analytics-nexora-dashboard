@@ -1,0 +1,101 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 238 240 249;
+  --ink: 18 21 44;
+  --mute: 102 108 136;
+  --line: 18 21 44;
+  --iris: 85 86 230;
+  --mint: 8 145 130;
+  --apricot: 196 108 10;
+  --rose: 219 39 84;
+  --glass-alpha: 0.72;
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -24px rgb(40 48 110 / 0.28);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 9 11 24;
+  --ink: 232 234 246;
+  --mute: 144 150 178;
+  --line: 255 255 255;
+  --iris: 139 140 255;
+  --mint: 82 224 200;
+  --apricot: 255 183 112;
+  --rose: 255 112 144;
+  --glass-alpha: 0.045;
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -28px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-canvas text-ink;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgb(var(--iris) / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--iris) / 0.7);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line) / 0.14);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: rgb(var(--glass-bg, 255 255 255) / var(--glass-alpha));
+    background-image: linear-gradient(155deg, rgb(255 255 255 / 0.07), transparent 52%);
+    border: 1px solid rgb(var(--line) / 0.09);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line/10 bg-ink/[0.04] px-3.5 py-2.5 text-sm text-ink;
+    @apply placeholder:text-mute/70 transition focus:border-iris/50 focus:bg-ink/[0.06] focus:outline-none;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
